@@ -62,3 +62,58 @@ export type UserProfile = {
   enriched_at: string;
   enrich_status: string;
 };
+// Add these to lib/types.ts (append to existing file)
+
+export type Tweet = {
+  id: number;
+  tweet_id: string;
+  batch_id: number | null;
+  handle: string;
+  author_name: string | null;
+  author_avatar_url: string | null;
+  text: string;
+  lang: string | null;
+  url: string;
+  created_at: string;
+  fetched_at: string;
+  retweet_count: number | null;
+  like_count: number | null;
+  reply_count: number | null;
+  quote_count: number | null;
+  view_count: number | null;
+  is_retweet: boolean;
+  is_quote: boolean;
+  in_reply_to: string | null;
+  media_urls: string[] | null;
+  external_urls: string[] | null;
+  classification:
+    | "project_launch"
+    | "news"
+    | "listing"
+    | "opinion"
+    | "market_intel"
+    | "spam"
+    | "other"
+    | null;
+  classification_confidence: number | null;
+  classification_reason: string | null;
+  locality: string | null;
+  price_text: string | null;
+  property_type: string | null;
+  builder_name: string | null;
+  is_high_signal: boolean;
+  claude_skipped: boolean;
+  comment: string | null;
+  comment_by: string | null;
+  comment_at: string | null;
+};
+
+export type TrackedHandle = {
+  handle: string;
+  category: "builder" | "broker" | "news" | "influencer" | "other";
+  active: boolean;
+  notes: string | null;
+  last_tweeted_at: string | null;
+  last_fetched_at: string | null;
+  added_at: string;
+};

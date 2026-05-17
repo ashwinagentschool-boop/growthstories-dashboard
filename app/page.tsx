@@ -11,6 +11,7 @@ import {
 import { LeadCard } from "@/components/LeadCard";
 import { FilterBar, Filters, applyFilters } from "@/components/FilterBar";
 import { StatsStrip } from "@/components/StatsStrip";
+import { TwitterSection } from "@/components/TwitterSection";
 
 type BatchGroup = {
   batchId: number | null;     // null = "no batch" bucket
@@ -233,6 +234,7 @@ export default function HomePage() {
           </div>
         );
       })}
+	  <TwitterSection />          {/* ← NEW */}
     </main>
   );
 }
